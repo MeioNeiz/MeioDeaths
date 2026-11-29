@@ -1,0 +1,14 @@
+{
+  "title": "Meio Deaths",
+  "summary": "Shows where and to what you keep dying, and the Healthstone you didn't use.",
+  "cfCategory": "Combat",
+  "cfExtra": ["Quests & Leveling"],
+  "wagoCategories": ["Combat"],
+  "gallery": [
+    {
+      "file": "recap.png",
+      "title": "Death log",
+      "description": "Deaths per level, the last deaths with killer and unused Healthstones or potions, and one death's last hits"
+    }
+  ]
+}

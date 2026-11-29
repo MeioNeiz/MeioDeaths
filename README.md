@@ -1,0 +1,42 @@
+# Meio Deaths
+
+Keep dying at the same level? See where, to what, and the Healthstone that was in your bags every time.
+
+For WoW Forever.
+
+![The death log: 75 deaths, most at level 33, on a chart per level; the last deaths with killer and what was ready but unused; hovering one shows the killing blow and that the Healthstone would have saved you](docs/recap.png)
+
+## What it does
+
+Every death is written down quietly: no popup, nothing in chat unless you want it. `/deaths` opens the log.
+
+- Deaths per level on a chart, and the zones you die in most
+- The killer and the last hits, from the game's own death recap
+- What you had ready but didn't use: Healthstones, potions, your class's defensives
+- "Would have lived": when a heal you had covered the killing blow
+- Who has killed you most, and how many times
+- Picks up the death counts RestedXP Guides already kept, so the chart is full from day one
+
+Settings: Esc > Options > AddOns > MeioDeaths, or `/deaths settings`.
+
+- `/deaths` - open the death log
+- `/deaths last` - the last death in chat: killer, last hits, what was ready
+- `/deaths chat on|off` - one chat line when you die (off by default)
+- `/deaths reset` - put the window back in the middle
+
+## Install
+
+Use your addon manager (CurseForge, Wago), or unzip a GitHub release into
+`World of Warcraft\_forever_\Interface\AddOns` and restart WoW fully.
+
+## Feedback
+
+Bugs, ideas or just a thumbs up: leave a comment on the CurseForge or Wago page you got it from. [GitHub issues](https://github.com/MeioNeiz/MeioDeaths/issues) are welcome too.
+
+## More Meio addons
+
+[Meio Trainer Compare](https://www.curseforge.com/wow/addons/trainercompare) | [Meio Next Stop](https://www.curseforge.com/wow/addons/leavebutton) | [Meio Auto Rank](https://www.curseforge.com/wow/addons/meio-autorank) | [Meio Meter Hover](https://www.curseforge.com/wow/addons/meterhover) | [Meio Map](https://addons.wago.io/addons/meiomap) | [Meio Alts](https://addons.wago.io/addons/meioalts) | [Meio DPS](https://addons.wago.io/addons/meiodps) | [Meio Nameplates](https://addons.wago.io/addons/meioplates) | [Meio Hub](https://addons.wago.io/addons/meiohub) | [Meio Pets](https://addons.wago.io/addons/meiopets) | [Meio Stats](https://addons.wago.io/addons/meiostats) | [Meio Bags](https://addons.wago.io/addons/meiobags) | [Meio Fixes](https://addons.wago.io/addons/meiofixes) | [Meio Flight Times](https://addons.wago.io/addons/meioflighttimes) | [Meio Tooltips](https://addons.wago.io/addons/meiotooltipfold) | [Meio Autorun](https://addons.wago.io/addons/meioautorunturn) | [Meio Mail](https://addons.wago.io/addons/meiomail) | [Meio QoL](https://addons.wago.io/addons/meioqol) | [Meio TSM Browse](https://addons.wago.io/addons/tsmbrowse) | [Meionomics](https://www.curseforge.com/wow/addons/meionomics) | [Meio Spike Check](https://addons.wago.io/addons/meiospikecheck) | [Meio BiS Extras](https://addons.wago.io/addons/meiobisextras) | [Meio Buff Thanks](https://addons.wago.io/addons/meiobuffthanks) | [Meio Flare Fixes](https://addons.wago.io/addons/meioflarefixes) | [Meio Flare Questie](https://addons.wago.io/addons/meioflarequestie) | [Meio Shards](https://addons.wago.io/addons/meioshards)
+
+## Licence
+
+[MIT](LICENSE)

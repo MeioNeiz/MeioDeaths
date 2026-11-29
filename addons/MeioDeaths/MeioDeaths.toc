@@ -1,0 +1,19 @@
+## Interface: 16001
+## Title: MeioDeaths
+## Notes: A quiet log of every death: killer, last hits, zone, level and what you had ready but didn't use. /deaths
+## Version: 1.0.0
+## Author: MeioNeiz
+## X-Website: https://github.com/MeioNeiz/MeioDeaths
+## X-License: MIT
+## Category: Meio
+## IconTexture: Interface\Icons\Ability_Rogue_FeignDeath
+## AddonCompartmentFunc: MeioDeaths_OnAddonCompartmentClick
+## OptionalDeps: RXPGuides
+## SavedVariables: MeioDeathsDB
+
+Core.lua
+Ready.lua
+Record.lua
+API.lua
+Window.lua
+Settings.lua

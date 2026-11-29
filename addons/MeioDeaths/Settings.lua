@@ -1,0 +1,43 @@
+-- Settings panel (Esc > Options > AddOns > MeioDeaths, or /deaths settings): the chat
+-- toggle in the same words as /deaths chat, then the window buttons.
+local _, D = ...
+
+local category
+
+local function Register()
+  if category or not (Settings and Settings.RegisterVerticalLayoutCategory) then return end
+  local layout
+  category, layout = Settings.RegisterVerticalLayoutCategory(D.TITLE)
+  if Settings.RegisterProxySetting and Settings.CreateCheckbox then
+    local setting = Settings.RegisterProxySetting(category, "MEIODEATHS_CHAT",
+      Settings.VarType.Boolean, "Chat line on death", D.OPTIONS.chat.default,
+      function() return D.Option("chat") end, function(v) D.SetOption("chat", v) end)
+    Settings.CreateCheckbox(category, setting, "Off: every death is written down quietly"
+      .. " and you read it later in /deaths. On: one chat line when you die with the killer"
+      .. " and what you had ready (/deaths chat on||off).")
+  end
+  if layout and CreateSettingsButtonInitializer then
+    layout:AddInitializer(CreateSettingsButtonInitializer("Death log", "Open",
+      function()
+        if SettingsPanel and SettingsPanel:IsShown() then HideUIPanel(SettingsPanel) end
+        D.ShowWindow()
+      end, "Close Settings and open the death log (same as /deaths).", true))
+    layout:AddInitializer(CreateSettingsButtonInitializer("Window position", "Reset",
+      D.ResetPosition, "Put the death log back in the middle of the screen (same as"
+      .. " /deaths reset).", true))
+  end
+  Settings.RegisterAddOnCategory(category)
+end
+
+D.On("PLAYER_LOGIN", function()
+  local ok, err = pcall(Register)
+  if not ok then geterrorhandler()(err) end
+end)
+
+function D.OpenSettings()
+  if category then
+    Settings.OpenToCategory(category:GetID())
+  else
+    D.Print("the Settings panel isn't available; /deaths help lists every command")
+  end
+end

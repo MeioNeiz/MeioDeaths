@@ -1,0 +1,12 @@
+package-as: MeioDeaths
+
+move-folders:
+  MeioDeaths/addons/MeioDeaths: MeioDeaths
+
+ignore:
+  - docs
+  - README.md
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
