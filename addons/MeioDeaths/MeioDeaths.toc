@@ -6,6 +6,7 @@
 ## X-Website: https://github.com/MeioNeiz/MeioDeaths
 ## X-License: MIT
 ## X-Curse-Project-ID: 1840575
+## X-Wago-ID: E6gzg3N1
 ## Category: Meio
 ## IconTexture: Interface\Icons\Ability_Rogue_FeignDeath
 ## AddonCompartmentFunc: MeioDeaths_OnAddonCompartmentClick
