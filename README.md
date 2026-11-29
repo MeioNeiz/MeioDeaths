@@ -4,7 +4,7 @@ Keep dying at the same level? See where, what killed you, and the potion or Heal
 
 For WoW Forever.
 
-![The death log: 75 deaths, most at level 33, on a chart per level; the last deaths with killer and what was ready but unused; hovering one shows the killing blow and that the Healthstone would have saved you](docs/recap.png)
+![The death log: 62 deaths, most at level 33, on a chart per level and by zone; the last deaths with killer and what was ready but unused; hovering a level 33 death shows its last hits and that the Healthstone would have saved you](docs/recap.png)
 
 ## What it does
 
