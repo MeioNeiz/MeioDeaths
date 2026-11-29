@@ -1,6 +1,6 @@
 # Meio Deaths
 
-Keep dying at the same level? See where, to what, and the Healthstone that was in your bags every time.
+Keep dying at the same level? See where, what killed you, and the potion or Healthstone you had in your bags.
 
 For WoW Forever.
 
@@ -9,6 +9,8 @@ For WoW Forever.
 ## What it does
 
 Every death is written down quietly: no popup, nothing in chat unless you want it. `/deaths` opens the log.
+
+Unlike a death recap, it keeps every death, so you see which level and zone keep killing you.
 
 - Deaths per level on a chart, and the zones you die in most
 - The killer and the last hits, from the game's own death recap

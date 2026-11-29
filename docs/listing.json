@@ -1,6 +1,6 @@
 {
   "title": "Meio Deaths",
-  "summary": "Shows where and to what you keep dying, and the Healthstone you didn't use.",
+  "summary": "Logs every death: where, what killed you, and the potion you forgot to use.",
   "cfCategory": "Combat",
   "cfExtra": ["Quests & Leveling"],
   "wagoCategories": ["Combat"],
