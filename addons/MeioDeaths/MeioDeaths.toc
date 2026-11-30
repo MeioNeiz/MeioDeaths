@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: MeioDeaths
 ## Notes: A quiet log of every death: killer, last hits, zone, level and what you had ready but didn't use. /deaths
-## Version: 1.0.1
+## Version: 1.1.0
 ## Author: MeioNeiz
 ## X-Website: https://github.com/MeioNeiz/MeioDeaths
 ## X-License: MIT
@@ -18,4 +18,5 @@ Ready.lua
 Record.lua
 API.lua
 Window.lua
+Share.lua
 Settings.lua

@@ -58,6 +58,7 @@ end)
 
 D.OPTIONS = {
   chat = { label = "one chat line when you die", default = false },
+  tooltip = { label = "killer on tooltips", default = false },
 }
 
 function D.Option(key)
@@ -194,7 +195,10 @@ function D.Slash(rest) return rest and (slash .. " " .. rest) or slash end
 local HELP = {
   { "", "open the death log" },
   { "last", "the last death in chat: killer, last hits, what was ready" },
+  { "share", "post your last death to group chat" },
   { "chat on||off", function() return "one chat line when you die" .. Now("chat") end },
+  { "tooltip on||off", function()
+    return "\"Killed you N times\" on the killer's tooltip" .. Now("tooltip") end },
   { "reset", "put the window back in the middle" },
 }
 
@@ -234,7 +238,9 @@ local commands = {
   help = Help,
   ["?"] = Help,
   last = function() D.PrintLast() end,
+  share = function() D.ShareToGroup() end,
   chat = function(rest) return OptionCmd("chat", rest:lower(), "chat " .. rest) end,
+  tooltip = function(rest) return OptionCmd("tooltip", rest:lower(), "tooltip " .. rest) end,
   reset = function() D.ResetPosition() end,
   settings = function() D.OpenSettings() end,
   options = function() D.OpenSettings() end,

@@ -17,13 +17,17 @@ Unlike a death recap, it keeps every death, so you see which level and zone keep
 - What you had ready but didn't use: Healthstones, potions, your class's defensives
 - "Would have lived": when a heal you had covered the killing blow
 - Who has killed you most, and how many times
+- Share a death: click it to copy a plain line for Discord, Shift-click or `/deaths share` to post it to your group
+- Optional: a mob or player that killed you says so on its tooltip, "Killed you 3 times"
 - Picks up the death counts RestedXP Guides already kept, so the chart is full from day one
 
 Settings: Esc > Options > AddOns > MeioDeaths, or `/deaths settings`. New extras start off. With another addon on `/deaths` (Death Tracker Forever), use `/meiodeaths` instead; it always works.
 
 - `/deaths` - open the death log
 - `/deaths last` - the last death in chat: killer, last hits, what was ready
+- `/deaths share` - post your last death to group chat
 - `/deaths chat on|off` - one chat line when you die (off by default)
+- `/deaths tooltip on|off` - "Killed you N times" on the killer's tooltip (off by default)
 - `/deaths reset` - put the window back in the middle
 
 ## Install

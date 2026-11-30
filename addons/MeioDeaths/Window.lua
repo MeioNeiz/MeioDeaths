@@ -165,6 +165,8 @@ local function RowTooltip(self)
     GameTooltip:AddLine(line, 1, 1, 1, line:find("unused", 1, true) ~= nil
       or line:find("killing blow", 1, true) ~= nil)
   end
+  GameTooltip:AddLine("Click: copy as text" .. (IsInGroup and IsInGroup()
+    and " - Shift-click: post to group" or ""), 0.6, 0.6, 0.6)
   GameTooltip:Show()
 end
 
@@ -188,6 +190,7 @@ local function Row(i)
   r.detail:SetWordWrap(false)
   r:SetScript("OnEnter", RowTooltip)
   r:SetScript("OnLeave", GameTooltip_Hide)
+  r:SetScript("OnClick", function(self) D.RowClick(self.rec) end)
   rows[i] = r
   return r
 end
@@ -342,7 +345,7 @@ local function Create()
 
   local hint = window:CreateFontString(nil, "ARTWORK", "GameFontDisableSmall")
   hint:SetPoint("BOTTOMLEFT", 14, 10)
-  hint:SetText("Hover a death for its last hits. Scroll for older ones.")
+  hint:SetText("Hover a death for its last hits, click to copy it. Scroll for older ones.")
 
   window:SetScript("OnShow", function()
     offset = 0

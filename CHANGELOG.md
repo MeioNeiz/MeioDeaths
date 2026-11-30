@@ -1,5 +1,12 @@
 # MeioDeaths
 
+## 1.1.0
+
+- Share a death: click a death in the log to copy it as one plain line (for Discord),
+  Shift-click or `/deaths share` to post it to party, raid or instance chat
+- Optional killer line on tooltips: a mob or player that killed you shows "Killed you N
+  times" (`/deaths tooltip on`, or the setting; off by default)
+
 ## 1.0.1
 
 - Fixed: with Death Tracker Forever installed, `/deaths` opens it and Meio Deaths answers

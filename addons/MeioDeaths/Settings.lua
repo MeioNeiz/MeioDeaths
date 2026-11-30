@@ -15,6 +15,11 @@ local function Register()
     Settings.CreateCheckbox(category, setting, "Off: every death is written down quietly"
       .. " and you read it later in " .. D.Slash() .. ". On: one chat line when you die with the"
       .. " killer and what you had ready (" .. D.Slash("chat on||off") .. ").")
+    local tip = Settings.RegisterProxySetting(category, "MEIODEATHS_TOOLTIP",
+      Settings.VarType.Boolean, "Killer on tooltips", D.OPTIONS.tooltip.default,
+      function() return D.Option("tooltip") end, function(v) D.SetOption("tooltip", v) end)
+    Settings.CreateCheckbox(category, tip, "On: a mob or player that has killed you says so"
+      .. " on its tooltip, \"Killed you 3 times\" (" .. D.Slash("tooltip on||off") .. ").")
   end
   if layout and CreateSettingsButtonInitializer then
     layout:AddInitializer(CreateSettingsButtonInitializer("Death log", "Open",
