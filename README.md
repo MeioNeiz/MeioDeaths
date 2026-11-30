@@ -2,7 +2,7 @@
 
 Keep dying at the same level? See where, what killed you, and the potion or Healthstone you had in your bags.
 
-For WoW Forever.
+For WoW Forever. Does one job: a log of every death. Works alongside Death Tracker Forever.
 
 ![The death log: 62 deaths, most at level 33, on a chart per level and by zone; the last deaths with killer and what was ready but unused; hovering a level 33 death shows its last hits and that the Healthstone would have saved you](docs/recap.png)
 
@@ -19,7 +19,7 @@ Unlike a death recap, it keeps every death, so you see which level and zone keep
 - Who has killed you most, and how many times
 - Picks up the death counts RestedXP Guides already kept, so the chart is full from day one
 
-Settings: Esc > Options > AddOns > MeioDeaths, or `/deaths settings`.
+Settings: Esc > Options > AddOns > MeioDeaths, or `/deaths settings`. New extras start off. With another addon on `/deaths` (Death Tracker Forever), use `/meiodeaths` instead; it always works.
 
 - `/deaths` - open the death log
 - `/deaths last` - the last death in chat: killer, last hits, what was ready

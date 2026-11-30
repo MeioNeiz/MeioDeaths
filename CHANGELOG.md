@@ -1,5 +1,10 @@
 # MeioDeaths
 
+## 1.0.1
+
+- Fixed: with Death Tracker Forever installed, `/deaths` opens it and Meio Deaths answers
+  `/meiodeaths` (which always works)
+
 ## 1.0.0
 
 - First release: a quiet log of every death with killer, last hits, zone, level and what you

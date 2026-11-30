@@ -185,11 +185,17 @@ local function Cmd(text) return "|cffffd100" .. text .. "|r" end
 local function OnOff(on) return on and "|cff80ff80on|r" or "|cffff8080off|r" end
 local function Now(key) return " (now " .. (D.Option(key) and "on" or "off") .. ")" end
 
+-- "/deaths" unless another addon has it (Death Tracker Forever does): two owners of one
+-- command leave it to load order which one runs
+local SHORT, LONG = "/deaths", "/meiodeaths"
+local slash = SHORT
+function D.Slash(rest) return rest and (slash .. " " .. rest) or slash end
+
 local HELP = {
-  { "/deaths", "open the death log" },
-  { "/deaths last", "the last death in chat: killer, last hits, what was ready" },
-  { "/deaths chat on||off", function() return "one chat line when you die" .. Now("chat") end },
-  { "/deaths reset", "put the window back in the middle" },
+  { "", "open the death log" },
+  { "last", "the last death in chat: killer, last hits, what was ready" },
+  { "chat on||off", function() return "one chat line when you die" .. Now("chat") end },
+  { "reset", "put the window back in the middle" },
 }
 
 local function Help()
@@ -197,10 +203,12 @@ local function Help()
   for _, h in ipairs(HELP) do
     local text = h[2]
     if type(text) == "function" then text = text() end
-    DEFAULT_CHAT_FRAME:AddMessage("  " .. Cmd(h[1] --[[@as string]]) .. " - " .. text)
+    local word = h[1] --[[@as string]]
+    local cmd = word == "" and D.Slash() or D.Slash(word)
+    DEFAULT_CHAT_FRAME:AddMessage("  " .. Cmd(cmd) .. " - " .. text)
   end
   DEFAULT_CHAT_FRAME:AddMessage("  Settings: Esc > Options > AddOns > " .. D.TITLE .. " ("
-    .. Cmd("/deaths settings") .. ")")
+    .. Cmd(D.Slash("settings")) .. ")")
 end
 
 local function OptionCmd(key, word, typed)
@@ -242,8 +250,34 @@ local function Slash(msg)
   Help()
 end
 
-SLASH_MEIODEATHS1 = "/deaths"
-SLASH_MEIODEATHS2 = "/meiodeaths"
+local function TakenElsewhere(word)
+  for key in pairs(SlashCmdList) do
+    if key ~= "MEIODEATHS" then
+      local i = 1
+      while _G["SLASH_" .. key .. i] do
+        local s = _G["SLASH_" .. key .. i]
+        if type(s) == "string" and s:lower() == word then return true end
+        i = i + 1
+      end
+    end
+  end
+  return false
+end
+
+-- addons that load before us have their commands by now; Ace addons add theirs at login
+local function ClaimShort()
+  if not TakenElsewhere(SHORT) then return end
+  slash = LONG
+  SLASH_MEIODEATHS2 = nil
+  if hash_SlashCmdList and hash_SlashCmdList[SHORT:upper()] == Slash then
+    hash_SlashCmdList[SHORT:upper()] = nil
+  end
+end
+
+SLASH_MEIODEATHS1 = LONG
+SLASH_MEIODEATHS2 = SHORT
 SlashCmdList.MEIODEATHS = Slash
+ClaimShort()
+D.On("PLAYER_LOGIN", function() C_Timer.After(0, ClaimShort) end)
 
 function MeioDeaths_OnAddonCompartmentClick() D.ToggleWindow() end
