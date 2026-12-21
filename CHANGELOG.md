@@ -1,5 +1,11 @@
 # MeioDeaths
 
+## 1.2.0
+
+- New, off at first: point at a level on the chart, or at a zone, for who killed you there
+  most, where it was and what you had ready but didn't use (`/deaths hover on`, or the Killers
+  on the chart setting)
+
 ## 1.1.0
 
 - Share a death: click a death in the log to copy it as one plain line (for Discord),

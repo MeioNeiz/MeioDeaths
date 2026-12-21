@@ -28,6 +28,7 @@ Settings: Esc > Options > AddOns > MeioDeaths, or `/deaths settings`. New extras
 - `/deaths share` - post your last death to group chat
 - `/deaths chat on|off` - one chat line when you die (off by default)
 - `/deaths tooltip on|off` - "Killed you N times" on the killer's tooltip (off by default)
+- `/deaths hover on|off` - point at a level or zone in the log for who killed you there (off by default)
 - `/deaths reset` - put the window back in the middle
 
 ## Install

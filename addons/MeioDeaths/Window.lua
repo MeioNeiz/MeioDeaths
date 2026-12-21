@@ -18,6 +18,51 @@ local function Sorted(map)
   return list
 end
 
+---------------------------------------------------------------------------- hover
+-- the kept deaths at one level or in one zone: killers, the other of zone and level, unused
+local function GroupTooltip(self)
+  if not D.Option("hover") then return end
+  local field, value, total = self.field, self.value, self.total
+  if not value or (total or 0) == 0 then return end
+  local char = D.Char()
+  local other = field == "level" and "zone" or "level"
+  local kept, killers, others, unused = 0, {}, {}, {}
+  for _, rec in ipairs(char.deaths) do
+    if rec[field] == value then
+      kept = kept + 1
+      if rec.killer then killers[rec.killer] = (killers[rec.killer] or 0) + 1 end
+      if rec[other] then others[rec[other]] = (others[rec[other]] or 0) + 1 end
+      for _, r in ipairs(rec.ready or {}) do unused[r.name] = (unused[r.name] or 0) + 1 end
+    end
+  end
+  GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+  GameTooltip:AddLine((field == "level" and "Level " or "") .. value .. ": " .. total
+    .. (total == 1 and " death" or " deaths"), 1, 1, 1)
+  local function Section(title, map, prefix)
+    local list = Sorted(map)
+    if #list == 0 then return end
+    GameTooltip:AddLine(title)
+    for i = 1, math.min(3, #list) do
+      GameTooltip:AddDoubleLine("  " .. prefix .. list[i][1], list[i][2], 1, 1, 1, 1, 0.5, 0.5)
+    end
+  end
+  Section("Killed by", killers, "")
+  Section(other == "zone" and "Where" or "At", others, other == "level" and "level " or "")
+  Section("Ready but unused", unused, "")
+  -- RXP's earlier deaths and those past the 200 kept are only counts
+  if kept < total then
+    GameTooltip:AddLine(kept == 0 and "No details kept for these"
+      or ("Details from %d of them"):format(kept), 0.6, 0.6, 0.6)
+  end
+  GameTooltip:Show()
+end
+
+local function Hoverable(f, field)
+  f.field = field
+  f:SetScript("OnEnter", GroupTooltip)
+  f:SetScript("OnLeave", GameTooltip_Hide)
+end
+
 ---------------------------------------------------------------------------- chart
 local function Bar(parent, i)
   parent.bars = parent.bars or {}
@@ -28,6 +73,8 @@ local function Bar(parent, i)
   b.count:SetPoint("BOTTOM", b, "TOP", 0, 1)
   b.label = parent:CreateFontString(nil, "ARTWORK", "GameFontDisableSmall")
   b.label:SetPoint("TOP", parent, "BOTTOMLEFT", 0, -2)
+  b.hit = CreateFrame("Frame", nil, parent)
+  Hoverable(b.hit, "level")
   parent.bars[i] = b
   return b
 end
@@ -43,7 +90,7 @@ local function DrawLevels(char)
   local current = D.Call(UnitLevel, "player")
   if current and hi then hi = math.max(hi, current) end
   for _, b in ipairs(chart.bars or {}) do
-    b:Hide(); b.count:Hide(); b.label:Hide()
+    b:Hide(); b.count:Hide(); b.label:Hide(); b.hit:Hide()
   end
   chart.empty:SetShown(not lo)
   if not lo then return end
@@ -61,6 +108,13 @@ local function DrawLevels(char)
     b:ClearAllPoints()
     b:SetPoint("BOTTOM", chart, "BOTTOMLEFT", x, 0)
     b:SetSize(w, h)
+    -- the whole column, not just the bar: a 1-death bar is a few pixels
+    b.hit:ClearAllPoints()
+    b.hit:SetPoint("BOTTOM", chart, "BOTTOMLEFT", x, 0)
+    b.hit:SetSize(slot, CHART_H)
+    b.hit.value, b.hit.total = lvl, n
+    b.hit:EnableMouse(D.Option("hover")) -- off: the chart still drags the window
+    b.hit:Show()
     if lvl == peakLvl then b:SetColorTexture(1, 0.38, 0.38, 0.95)
     elseif n > 0 then b:SetColorTexture(0.69, 0.56, 1, 0.85)
     else b:SetColorTexture(1, 1, 1, 0.12) end
@@ -86,6 +140,8 @@ local function DrawZones(char)
     local line = box.lines[i]
     local z = list[i]
     if z then
+      line.value, line.total = z[1], z[2]
+      line:EnableMouse(D.Option("hover"))
       line.name:SetText(z[1])
       line.count:SetText(z[2])
       line.bar:SetWidth(math.max(2, z[2] / top * 150))
@@ -298,6 +354,7 @@ local function Create()
     local line = CreateFrame("Frame", nil, zones)
     line:SetSize(200, 20)
     line:SetPoint("TOPLEFT", 0, -(i - 1) * 21)
+    Hoverable(line, "zone")
     line.bar = line:CreateTexture(nil, "BACKGROUND")
     line.bar:SetPoint("BOTTOMLEFT", 0, 1)
     line.bar:SetHeight(3)

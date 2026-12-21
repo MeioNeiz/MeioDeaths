@@ -20,6 +20,12 @@ local function Register()
       function() return D.Option("tooltip") end, function(v) D.SetOption("tooltip", v) end)
     Settings.CreateCheckbox(category, tip, "On: a mob or player that has killed you says so"
       .. " on its tooltip, \"Killed you 3 times\" (" .. D.Slash("tooltip on||off") .. ").")
+    local hover = Settings.RegisterProxySetting(category, "MEIODEATHS_HOVER",
+      Settings.VarType.Boolean, "Killers on the chart", D.OPTIONS.hover.default,
+      function() return D.Option("hover") end, function(v) D.SetOption("hover", v) end)
+    Settings.CreateCheckbox(category, hover, "On: in the death log, point at a level's bar or"
+      .. " a zone for who killed you there most, where, and what you had ready but unused ("
+      .. D.Slash("hover on||off") .. ").")
   end
   if layout and CreateSettingsButtonInitializer then
     layout:AddInitializer(CreateSettingsButtonInitializer("Death log", "Open",

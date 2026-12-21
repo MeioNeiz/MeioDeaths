@@ -59,6 +59,7 @@ end)
 D.OPTIONS = {
   chat = { label = "one chat line when you die", default = false },
   tooltip = { label = "killer on tooltips", default = false },
+  hover = { label = "killers on the chart", default = false },
 }
 
 function D.Option(key)
@@ -67,7 +68,10 @@ function D.Option(key)
   return v
 end
 
-function D.SetOption(key, on) D.db.options[key] = on end
+function D.SetOption(key, on)
+  D.db.options[key] = on
+  if D.RefreshWindow then D.RefreshWindow() end
+end
 
 function D.CharKey(name, realm)
   name = name or D.Call(UnitName, "player") or "?"
@@ -199,6 +203,8 @@ local HELP = {
   { "chat on||off", function() return "one chat line when you die" .. Now("chat") end },
   { "tooltip on||off", function()
     return "\"Killed you N times\" on the killer's tooltip" .. Now("tooltip") end },
+  { "hover on||off", function()
+    return "point at a level or zone in the log for who killed you there" .. Now("hover") end },
   { "reset", "put the window back in the middle" },
 }
 
@@ -241,6 +247,7 @@ local commands = {
   share = function() D.ShareToGroup() end,
   chat = function(rest) return OptionCmd("chat", rest:lower(), "chat " .. rest) end,
   tooltip = function(rest) return OptionCmd("tooltip", rest:lower(), "tooltip " .. rest) end,
+  hover = function(rest) return OptionCmd("hover", rest:lower(), "hover " .. rest) end,
   reset = function() D.ResetPosition() end,
   settings = function() D.OpenSettings() end,
   options = function() D.OpenSettings() end,
