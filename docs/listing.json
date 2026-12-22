@@ -1,6 +1,6 @@
 {
   "title": "Meio Deaths",
-  "summary": "Logs every death: where, what killed you, and the potion you forgot to use.",
+  "summary": "Keeps a death log: where you died, what killed you and the potion you forgot to use.",
   "cfCategory": "Combat",
   "cfExtra": ["Quests & Leveling"],
   "wagoCategories": ["Combat"],
@@ -9,6 +9,11 @@
       "file": "recap.png",
       "title": "Death log",
       "description": "Deaths per level, the last deaths with killer and unused Healthstones or potions, and one death's last hits"
+    },
+    {
+      "file": "hover.png",
+      "title": "What kills you at a level",
+      "description": "Point at a level for who killed you there, where, and what you had ready but unused. Off by default: turn it on with /deaths hover on"
     }
   ]
 }
